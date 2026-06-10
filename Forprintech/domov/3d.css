@@ -1,0 +1,631 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-y: scroll;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.layout {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Text v navigácii – li, a, button zdieľajú rovnaký štýl */
+header li,
+header a,
+header button {
+    font-family: "Montserrat", sans-serif;
+    color: #fff;
+    font-weight: 500;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+/* Malý margin pre každú položku nav */
+header li {
+    margin: 2px;
+}
+
+/* Sticky čierna hlavička */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 3%;
+    background-color: #000;
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    gap: 20px;
+    overflow: visible;
+}
+
+/* Logo */
+.logo {
+    font-size: 37px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Biela časť loga */
+.cierna {
+    color: #fff;
+    font-weight: 900;
+}
+
+/* Oranžová časť loga */
+.oranzova {
+    color: #EB513C;
+    font-weight: 900;
+}
+
+/* Nav sa odsúva doprava */
+nav {
+    margin-left: auto;
+}
+
+/* Horizontálny zoznam odkazov */
+.navbar-links {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    gap: 0;
+}
+
+/* Každá položka nav inline */
+.navbar-links li {
+    display: inline-block;
+    padding: 0px 12px;
+}
+
+/* Hover efekt na nav odkaze */
+.navbar-links li a {
+    transition: color 0.3s ease;
+}
+
+.navbar-links li a:hover {
+    color: #EB513C;
+}
+
+/* Tlačidlá v hlavičke a hero sekcii – rovnaký štýl */
+.kontakt-but,
+.zaujem-button2 {
+    padding: 12px 28px;
+    border-radius: 10px;
+    border: 2px solid #EB513C;
+    background: #EB513C;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+.zaujem-button2 {
+    margin-top: 20px;
+}
+
+/* Hover – čierne pozadie, oranžový border */
+.kontakt-but:hover,
+.zaujem-button2:hover {
+    background: #000;
+    border-color: #EB513C;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Hamburger – skrytý na desktopu, zobrazí sa na mobile */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+/* Jedna čiara hamburgeru */
+.bar {
+    width: 28px;
+    height: 3px;
+    background-color: #EB513C;
+    border-radius: 3px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Animácia hamburgeru → X keď je menu otvorené */
+.hamburger.toggle .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+.hamburger.toggle .bar:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.toggle .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Hero sekcia – pevná výška, position relative pre šípky a bodky */
+.section1 {
+    position: relative;
+    height: 520px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+/* Gradient overlay na spodku hero sekcie */
+.section1::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0), #000);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* ========== SLIDER ========== */
+
+/* Každá snímka je absolútne – všetky na rovnakom mieste, predvolene skrytá */
+.slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+    pointer-events: none;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Aktívna snímka – viditeľná, klikateľná */
+.slide.active-slide {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Obsah snímky – padding a zarovnanie textu */
+.obsah1 {
+    padding: 100px 3%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Hlavný nadpis hero sekcie */
+.mh1 {
+    font-size: 45px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    margin-top: 0;
+    color: #EB513C;
+}
+
+/* Zoznam bodov pod nadpisom */
+.mul1 {
+    list-style-type: disc;
+    margin-left: 30px;
+    font-size: 23px;
+    line-height: 1.3;
+    color: #fff;
+    padding-left: 0;
+}
+
+/* Bodky – centrovane na spodku slidera */
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 5;
+}
+
+/* Jedna navigačná bodka */
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: background 0.3s, transform 0.3s;
+}
+
+/* Aktívna bodka – oranžová */
+.dot.active-dot {
+    background: #EB513C;
+    transform: scale(1.3);
+}
+
+/* Šípky – presne na stred výšky slidera, nie slidera + obsahu pod ním */
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.45);
+    border: none;
+    color: #fff;
+    font-size: 38px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.25s, transform 0.25s;
+    padding: 0;
+    line-height: 1;
+}
+
+/* Hover šípky – nesmie posúvať stránku */
+.slider-arrow:hover {
+    background: #EB513C;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.arrow-left  { left: 16px; }
+.arrow-right { right: 16px; }
+
+/* ========== /SLIDER ========== */
+
+/* Sekcia Portfólio služieb */
+.section3 {
+    background-color: #fff;
+    width: 100%;
+    padding: 50px 20px;
+}
+
+/* Nadpis sekcie služieb */
+.psluz {
+    font-size: 45px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #EB513C;
+    margin-top: 0;
+}
+
+/* 2-stĺpcová mriezka boxov */
+.boxy {
+    max-width: 1100px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    align-items: stretch;
+}
+
+/* Boxy s obsahom – oranžový border, hover efekt */
+.box1,
+.box2 {
+    background: white;
+    border-radius: 20px;
+    padding: 20px 30px;
+    border: 2px solid #EB513C;
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.box1:hover,
+.box2:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* Nadpisy v boxoch */
+.box2 h3,
+.box1 h3 {
+    font-size: 45px;
+    font-weight: 600;
+    margin: 10px 2px 10px 2px;
+    color: #000;
+}
+
+/* Text v boxoch */
+.textbox1,
+.textbox2 {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #333;
+    padding: 8px 20px;
+    min-width: 0;
+}
+
+/* Zoznamy v boxoch */
+.textbox1 ul,
+.textbox2 ul {
+    list-style-type: disc;
+    list-style-position: outside;
+    margin: 0;
+    padding-left: 20px;
+}
+
+/* Oranžový reklamný pás */
+.reklama {
+    padding: 20px 7%;
+    background: linear-gradient(90deg, #EB513C, #ff7a18);
+    color: #fff;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 27px;
+    border-radius: 20px;
+    margin: 40px auto;
+    max-width: 1100px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    gap: 30px;
+}
+
+.reklama h2 {
+    margin: 0;
+    font-size: 27px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Tmavé tlačidlo v reklamnom páse */
+.reklama-but3 {
+    padding: 16px 36px;
+    border-radius: 12px;
+    background: #000;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    border: 2px solid #000;
+    min-width: 290px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.reklama-but3:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+/* Nadpis sekcie Priebeh */
+.nazovs4 {
+    font-size: 40px;
+    font-weight: 900;
+    text-align: center;
+    margin-top: 100px;
+    margin-bottom: 0;
+}
+
+/* Nadpisy kariet priebeh */
+.s4container h1 {
+    font-size: 35px;
+    padding-bottom: 20px;
+    color: #EB513C;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* Text kariet priebeh */
+.s4container p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #333;
+    margin: 0;
+}
+
+/* 4-stĺpcová mriezka kariet priebeh */
+.s4container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+    justify-content: center;
+    padding: 50px;
+}
+
+/* Karty priebeh – tieň a zaoblené rohy */
+.karta1,
+.karta2,
+.karta3,
+.karta4 {
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.08);
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Footer */
+footer {
+    justify-content: center;
+    padding: 25px 0;
+    font-size: 14px;
+    background-color: #000;
+    color: #fff;
+    font-family: "Montserrat", sans-serif;
+}
+
+/* 3-stĺpcový obsah footera */
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 100px;
+    padding-left: 60px;
+    padding-right: 60px;
+    margin-top: 30px;
+}
+
+/* Nadpisy stĺpcov footera */
+footer h3 {
+    padding-bottom: 20px;
+    color: #EB513C;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* Copyright text */
+footer p {
+    font-size: 15px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.footer-nav {
+    margin-left: 25px;
+}
+
+/* Odkazy a text vo footeri */
+.footer-content li,
+.footer-content a {
+    font-family: "Montserrat", sans-serif;
+    color: #fff;
+    font-weight: 500;
+    font-size: 18px;
+    text-decoration: none;
+    line-height: 2;
+}
+
+.footer-content ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Logo vo footeri – väčšie ako v hlavičke */
+.logo-f {
+    font-size: 57px;
+    margin: 0;
+}
+
+/* Logo footer – vycentrované */
+.footer-logo {
+    text-align: center;
+    flex: 1;
+    margin-top: 20px;
+}
+
+
+/* ========== RESPONZÍVNY DIZAJN ========== */
+
+/* Tablet – 2 stĺpce priebeh */
+@media (max-width: 1024px) {
+    .s4container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .reklama {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Mobile – hamburger menu, 1 stĺpec */
+@media (max-width: 768px) {
+
+    /* Hamburger sa zobrazí */
+    .hamburger {
+        display: flex;
+    }
+
+    /* Nav sa skryje, zobrazí sa len keď má triedu .active */
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #111;
+        padding: 16px 0;
+        z-index: 999;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Otvorené mobilné menu */
+    .navbar-links.active {
+        display: flex;
+    }
+
+    .navbar-links li {
+        display: block;
+        padding: 12px 24px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* Slider – menšia výška na mobile */
+    .section1 {
+        height: 380px;
+    }
+
+    .obsah1 {
+        padding: 36px 5%;
+    }
+
+    .mh1 {
+        font-size: 24px;
+    }
+
+    .mul1 {
+        font-size: 15px;
+    }
+
+    /* Šípky slidera menšie na mobile */
+    .slider-arrow {
+        width: 36px;
+        height: 36px;
+        font-size: 26px;
+    }
+
+    /* Boxy 1 stĺpec */
+    .boxy {
+        grid-template-columns: 1fr;
+    }
+
+    /* Karty priebeh 1 stĺpec */
+    .s4container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    /* Footer – pod sebou */
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+        padding: 0 24px;
+    }
+
+    .footer-nav {
+        margin-left: 0;
+    }
+}

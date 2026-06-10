@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap');
+@import url(reset.css);
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Text v navigácii */
+header li, header a, header button {
+    font-family: "Montserrat", sans-serif;
+    color: #fff;
+    font-weight: 500;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+header li { margin: 2px; }
+
+/* Sticky čierna hlavička */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 3%;
+    background-color: #000;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    gap: 20px;
+}
+
+/* Logo */
+.logo { font-size: 37px; font-weight: 600; margin: 0; }
+.cierna { color: #fff; font-weight: 900; }
+.oranzova { color: #EB513C; font-weight: 900; }
+
+/* Nav doprava */
+nav { margin-left: auto; }
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navbar-links li { display: inline-block; padding: 0 12px; }
+
+.navbar-links li a { transition: color 0.3s ease; }
+.navbar-links li a:hover { color: #EB513C; }
+
+/* Hamburger – skrytý na desktopu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+.bar {
+    width: 28px; height: 3px;
+    background-color: #EB513C;
+    border-radius: 3px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Animácia hamburgeru → X */
+.hamburger.toggle .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.toggle .bar:nth-child(2) { opacity: 0; }
+.hamburger.toggle .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+
+/* ========== PORTFÓLIO SEKCIA ========== */
+
+.portfolio {
+    padding: 80px 3%;
+}
+
+/* Nadpis portfólia */
+.portfolio-h1 {
+    text-align: center;
+    font-size: 55px;
+    font-weight: 700;
+    color: #EB513C;
+    margin-bottom: 16px;
+}
+
+/* Krátky popis pod nadpisom */
+.portfolio-popis {
+    text-align: center;
+    font-size: 17px;
+    color: #555;
+    max-width: 560px;
+    margin: 0 auto 60px;
+    line-height: 1.6;
+}
+
+/* 4-stĺpcová mriezka kartičiek */
+.portfolio-obr {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+/* Jedna kartička – obrázok + text pod ním */
+.galeria-karta {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+    background: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeria-karta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.14);
+}
+
+/* Obrázok v kartičke – rovnaká výška, klikateľný (otvára lightbox) */
+.galeria-karta img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.galeria-karta img:hover {
+    transform: scale(1.03);
+}
+
+
+
+/* ========== FOOTER ========== */
+footer {
+    padding: 25px 0;
+    font-size: 14px;
+    background-color: #000;
+    color: #fff;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 100px;
+    padding-left: 60px;
+    padding-right: 60px;
+    margin-top: 30px;
+}
+
+footer h3 {
+    padding-bottom: 20px;
+    color: #EB513C;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+}
+
+footer p { font-size: 15px; text-align: center; margin-top: 10px; }
+
+.footer-nav { margin-left: 25px; }
+
+.footer-content li, .footer-content a {
+    font-family: "Montserrat", sans-serif;
+    color: #fff;
+    font-weight: 500;
+    font-size: 18px;
+    text-decoration: none;
+    line-height: 2;
+}
+
+.footer-content ul { margin: 0; padding: 0; list-style: none; }
+
+.logo-f { font-size: 57px; margin: 0; }
+
+.footer-logo { text-align: center; flex: 1; margin-top: 20px; }
+
+
+/* ========== RESPONZÍVNY DIZAJN ========== */
+
+/* Tablet – 2 stĺpce */
+@media (max-width: 1024px) {
+    .portfolio-obr { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Mobile – hamburger, 1 stĺpec */
+@media (max-width: 768px) {
+
+    .hamburger { display: flex; }
+
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: #111;
+        padding: 16px 0;
+        z-index: 999;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .navbar-links.active { display: flex; }
+
+    .navbar-links li {
+        display: block;
+        padding: 12px 24px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .portfolio-obr { grid-template-columns: 1fr; }
+    .portfolio-h1 { font-size: 36px; }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+        padding: 0 24px;
+    }
+
+    .footer-nav { margin-left: 0; }
+}

@@ -1,0 +1,301 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap');
+@import url(reset.css);
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+}
+
+.layout {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Text v navigácii – li, a, button zdieľajú rovnaký štýl */
+header li,
+header a,
+header button {
+    font-family: "Montserrat", sans-serif;
+    color: #fff;
+    font-weight: 500;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+header li {
+    margin: 2px;
+}
+
+/* Sticky čierna hlavička */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 3%;
+    background-color: #000;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    gap: 20px;
+}
+
+/* Logo */
+.logo {
+    font-size: 37px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Biela časť loga */
+.cierna {
+    color: #fff;
+    font-weight: 900;
+}
+
+/* Oranžová časť loga */
+.oranzova {
+    color: #EB513C;
+    font-weight: 900;
+}
+
+/* Nav sa odsúva doprava */
+nav {
+    margin-left: auto;
+}
+
+/* Horizontálny zoznam odkazov */
+.navbar-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Každá položka nav inline */
+.navbar-links li {
+    display: inline-block;
+    padding: 0 12px;
+}
+
+/* Hover efekt */
+.navbar-links li a {
+    transition: color 0.3s ease;
+}
+
+.navbar-links li a:hover {
+    color: #EB513C;
+}
+
+/* Hamburger – skrytý na desktopu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+/* Jedna čiara hamburgeru */
+.bar {
+    width: 28px;
+    height: 3px;
+    background: #EB513C;
+    border-radius: 3px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Animácia hamburgeru → X */
+.hamburger.toggle .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.toggle .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.toggle .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Oblasť main – centrovaná s paddingom */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 100px 20px;
+}
+
+/* Hlavný nadpis stránky O nás */
+.onas-h1 {
+    font-size: 50px;
+    color: #EB513C;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* 2-stĺpcová mriezka boxov */
+.onas-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+/* Jeden box s informáciou o firme */
+.onas-box {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.onas-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+}
+
+/* Nadpis boxu */
+.onas-h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+/* Text boxu */
+.onas-p {
+    color: #555;
+    line-height: 1.6;
+}
+
+/* Footer */
+footer {
+    padding: 25px 0;
+    font-size: 14px;
+    background: #000;
+    color: #fff;
+}
+
+/* 3-stĺpcový obsah footera */
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 100px;
+    padding-left: 60px;
+    padding-right: 60px;
+    margin-top: 30px;
+}
+
+/* Nadpisy stĺpcov footera */
+footer h3 {
+    padding-bottom: 20px;
+    color: #EB513C;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+}
+
+footer p {
+    font-size: 15px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.footer-nav {
+    margin-left: 25px;
+}
+
+.footer-content ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Odkazy a text vo footeri */
+.footer-content li,
+.footer-content a {
+    font-family: "Montserrat", sans-serif;
+    color: #fff;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 2;
+    text-decoration: none;
+}
+
+/* Logo footer */
+.logo-f {
+    font-size: 57px;
+    margin: 0;
+}
+
+.footer-logo {
+    text-align: center;
+    flex: 1;
+    margin-top: 20px;
+}
+
+/* Copyright */
+.copyright {
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+/* ========== RESPONZÍVNY DIZAJN ========== */
+
+/* Tablet – 1 stĺpec boxov */
+@media (max-width: 900px) {
+
+    .onas-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile – hamburger menu */
+@media (max-width: 768px) {
+
+    .hamburger {
+        display: flex;
+    }
+
+    /* Nav sa skryje, zobrazí sa len keď má triedu .active */
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #111;
+        padding: 16px 0;
+        z-index: 999;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .navbar-links.active {
+        display: flex;
+    }
+
+    .navbar-links li {
+        display: block;
+        padding: 12px 24px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .onas-h1 {
+        font-size: 34px;
+    }
+
+    /* Footer pod sebou */
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+        padding: 0 24px;
+    }
+
+    .footer-nav {
+        margin-left: 0;
+    }
+}

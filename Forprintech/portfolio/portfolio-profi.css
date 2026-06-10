@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap');
+@import url('reset.css');
+
+body {
+    font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+        radial-gradient(circle at top left, #0f172a 0, transparent 55%),
+        radial-gradient(circle at bottom right, #020617 0, #020617 55%);
+    color: #e5e7eb;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 6%;
+    background: rgba(15, 23, 42, 0.96);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.logo-part-black {
+    color: #e5e7eb;
+}
+
+.logo-part-orange {
+    color: #f97316;
+}
+
+.main-nav .navbar-links {
+    display: flex;
+    gap: 18px;
+}
+
+.navbar-links li a {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 16px;
+    transition: color 0.2s ease;
+}
+
+.navbar-links li a:hover {
+    color: #f97316;
+}
+
+.page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 26px 6% 40px;
+}
+
+.section-header h2 {
+    font-size: 26px;
+    margin-bottom: 4px;
+    color: #e5e7eb;
+}
+
+.section-header p {
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+.grid {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.item {
+    border-radius: 16px;
+    overflow: hidden;
+    background: radial-gradient(circle at top left, rgba(31, 41, 55, 0.9), rgba(15, 23, 42, 0.98));
+    box-shadow: 0 22px 60px rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+}
+
+.item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.item figcaption {
+    padding: 10px 12px 12px;
+    font-size: 13px;
+}
+
+.item h3 {
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: #fef3c7;
+}
+
+.item p {
+    margin: 0;
+    color: #e5e7eb;
+}
+
+.site-footer {
+    background-color: #020617;
+    color: #e5e7eb;
+    padding: 18px 6% 18px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.footer-copy {
+    color: #9ca3af;
+}
+
+@media screen and (max-width: 960px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 720px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .main-nav .navbar-links {
+        flex-wrap: wrap;
+        row-gap: 6px;
+    }
+
+    .page {
+        padding-inline: 4%;
+    }
+
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+

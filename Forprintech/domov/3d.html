@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forprintech</title>
+
+    <link rel="stylesheet" href="reset.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- jQuery – používa sa na hamburger menu a slider -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="3d.css">
+</head>
+<body>
+
+    <!-- ========== HLAVIČKA ========== -->
+    <header>
+
+        <!-- Logo – klik vráti na domov -->
+        <a href="3d.html">
+            <h1 class="logo">
+                <span class="cierna">For</span>
+                <span class="oranzova">Printech</span>
+            </h1>
+        </a>
+
+        <!-- Hamburger ikona – viditeľná len na mobile -->
+        <div class="hamburger" id="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <!-- Hlavná navigácia -->
+        <nav>
+            <ul class="navbar-links">
+                <li><a href="3d.html">Domov</a></li>
+                <li><a href="../portfolio/portfolio.html">Portfólio</a></li>
+                <li><a href="../materialy/materialy.html">Materiály</a></li>
+                <li><a href="../o-nás/onas.html">O nás</a></li>
+                <li><a href="../kontakt/kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+
+    </header>
+    <!-- ========== /HLAVIČKA ========== -->
+
+
+    <main class="layout">
+        <div class="main-content">
+
+
+            <!-- ========== SLIDER (hero sekcia) ========== -->
+            <!-- Slider automaticky mení snímky každé 4 sekundy -->
+            <!-- Každá .slide obsahuje rovnaký typ obsahu ako pôvodná .obsah1 -->
+            <section class="section1" id="slider">
+
+                <!-- Snímka 1 -->
+                <div class="slide active-slide" style="background-image: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)), url(priebeh-obr/123.png);">
+                    <div class="obsah1">
+                        <h1 class="mh1">Kvalitná 3D tlač na zakázku</h1>
+                        <ul class="mul1">
+                            <li>Prototypy, malé aj veľké série</li>
+                            <li>3D modelovanie a následná 3D tlač</li>
+                            <li>Doručenie do 2-5 pracovných dní</li>
+                            <li>Doručenia priamo na adresu</li>
+                            <li>Poradíme s výberom správneho materiálu pre vašu potrebu</li>
+                        </ul>
+                        <a href="../kontakt/kontakt.html"><button class="zaujem-button2">Kontaktujte nás</button></a>
+                    </div>
+                </div>
+
+                <!-- Snímka 2 -->
+                <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)), url(priebeh-obr/123.png);">
+                    <div class="obsah1">
+                        <h1 class="mh1">3D modelovanie na mieru</h1>
+                        <ul class="mul1">
+                            <li>Technické diely podľa výkresu</li>
+                            <li>Dizajnové produkty a kryty</li>
+                            <li>Jednoduché aj zložité 3D tvary</li>
+                            <li>Konzultácia zdarma</li>
+                        </ul>
+                        <a href="../portfolio/portfolio.html"><button class="zaujem-button2">Pozrieť portfólio</button></a>
+                    </div>
+                </div>
+
+                <!-- Snímka 3 -->
+                <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)), url(priebeh-obr/123.png);">
+                    <div class="obsah1">
+                        <h1 class="mh1">Rýchle doručenie po Slovensku</h1>
+                        <ul class="mul1">
+                            <li>Kuriér priamo na vašu adresu</li>
+                            <li>Cenová ponuka do 24 hodín</li>
+                            <li>Kontrola kvality pred odoslaním</li>
+                            <li>Spoľahlivý post-processing</li>
+                        </ul>
+                        <a href="../kontakt/kontakt.html"><button class="zaujem-button2">Kontaktujte nás</button></a>
+                    </div>
+                </div>
+
+                <!-- Navigačné bodky slidera -->
+                <div class="slider-dots">
+                    <button class="dot active-dot" data-index="0"></button>
+                    <button class="dot" data-index="1"></button>
+                    <button class="dot" data-index="2"></button>
+                </div>
+
+                <!-- Šípky na prepínanie snímok -->
+                <button class="slider-arrow arrow-left" id="arrow-left">&#8249;</button>
+                <button class="slider-arrow arrow-right" id="arrow-right">&#8250;</button>
+
+            </section>
+            <!-- ========== /SLIDER ========== -->
+
+
+            <!-- ========== PORTFÓLIO SLUŽIEB ========== -->
+            <section class="section3">
+                <h1 class="psluz">Portfólio služieb</h1>
+                <div class="boxy">
+
+                    <!-- Box 3D tlač -->
+                    <div class="box1">
+                        <h3>3D tlač</h3>
+                        <div class="textbox1">
+                            <ul>
+                                <li>Funkčné súčiastky a prototypy (držiaky, kryty, mechanické diely)</li>
+                                <li>Náhradné diely na mieru (oprava prasknutých plastových súčastí)</li>
+                                <li>Doplnky do dielne a domácnosti (organizéry, šablóny, prípravky)</li>
+                                <li>Odolné materiály pre správnu pevnosť a teplotnú odolnosť</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Box 3D modelovanie -->
+                    <div class="box2">
+                        <h3>3D modelovanie</h3>
+                        <div class="textbox2">
+                            <ul>
+                                <li>Technické diely a funkčné súčiastky</li>
+                                <li>Dizajnové produkty, kryty, obaly</li>
+                                <li>Jednoduché aj zložitejšie 3D tvary</li>
+                                <li>Modely pre vizualizácie a prezentácie</li>
+                                <li>Presné diely podľa výkresu či fyzického vzoru</li>
+                                <li>Modely pre 3D tlač, CNC</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+            <!-- ========== /PORTFÓLIO SLUŽIEB ========== -->
+
+
+            <!-- ========== REKLAMNÝ PÁS ========== -->
+            <section class="reklama">
+                <h2>Získajte cenovú ponuku zdarma do 24h</h2>
+                <a href="../kontakt/kontakt.html"><button class="reklama-but3">Kontaktujte nás</button></a>
+            </section>
+            <!-- ========== /REKLAMNÝ PÁS ========== -->
+
+
+            <!-- ========== PRIEBEH SPOLUPRÁCE ========== -->
+            <section class="section4">
+                <h1 class="nazovs4">Ako to u nás prebieha?</h1>
+                <div class="s4container">
+
+                    <div class="karta1">
+                        <h1>Zadanie projektu</h1>
+                        <p>Povedzte nám o svojej predstave. Môžete nám poslať hotový 3D model, alebo nám jednoducho popíšte, aký máte problém.</p>
+                    </div>
+
+                    <div class="karta2">
+                        <h1>Návrh a nacenenie</h1>
+                        <p>Na základe vášho zadania vyberieme tú najlepšiu cestu k výsledku. Navrhneme vám riešenie, ktoré bude pre vaše potreby najlepšie.</p>
+                    </div>
+
+                    <div class="karta3">
+                        <h1>Technické vyladenie</h1>
+                        <p>Predtým, než pustíme stroje, overíme si detaily. Pri komplexných dieloch s vami skonzultujeme technické parametre.</p>
+                    </div>
+
+                    <div class="karta4">
+                        <h1>Kvalita do vašich rúk</h1>
+                        <p>Po vytlačení nasleduje precízne post-processing a kontrola kvality. Váš produkt potom bleskovo zabalíme a pošleme kuriérom.</p>
+                    </div>
+
+                </div>
+            </section>
+            <!-- ========== /PRIEBEH SPOLUPRÁCE ========== -->
+
+
+        </div>
+    </main>
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="footer-content">
+
+            <div class="footer-nav">
+                <h3>Navigácia</h3>
+                <ul>
+                    <li><a href="3d.html">Domov</a></li>
+                    <li><a href="../materialy/materialy.html">Materiály</a></li>
+                    <li><a href="../o-nás/onas.html">O nás</a></li>
+                    <li><a href="../portfólio/portfolio.html">Portfólio</a></li>
+                    <li><a href="../kontakt/kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-cont">
+                <h3>Kontakt</h3>
+                <ul>
+                    <li>Merník 188 09423, Slovensko</li>
+                    <li>+421 950 745 505</li>
+                    <li>forprintech.info@gmail.com</li>
+                </ul>
+            </div>
+
+            <div class="footer-logo">
+                <a href="3d.html">
+                    <h1 class="logo-f">
+                        <span class="cierna">For</span>
+                        <span class="oranzova">Printech</span>
+                    </h1>
+                </a>
+            </div>
+
+        </div>
+        <p class="copyright">© 2026 Forprintech. Všetky práva vyhradené.</p>
+    </footer>
+    <!-- ========== /FOOTER ========== -->
+
+
+    <script>
+        // ========== HAMBURGER MENU (jQuery) ==========
+        // Klik na hamburger zobrazí/skryje .navbar-links
+        // Klik na odkaz v menu ho automaticky zatvorí
+
+        $(document).ready(function () {
+
+            $('#hamburger').on('click', function () {
+                $('.navbar-links').toggleClass('active');
+                $(this).toggleClass('toggle');
+            });
+
+            $('.navbar-links a').on('click', function () {
+                $('.navbar-links').removeClass('active');
+                $('#hamburger').removeClass('toggle');
+            });
+
+
+            // ========== SLIDER (jQuery) ==========
+            // Automatické prepínanie snímok každé 4 sekundy
+            // Manuálne prepínanie cez šípky a bodky
+
+            var current = 0;
+            var slides = $('.slide');
+            var dots = $('.dot');
+            var total = slides.length;
+            var timer;
+
+            function showSlide(index) {
+                // Prepni aktívnu snímku a bodku
+                slides.removeClass('active-slide');
+                dots.removeClass('active-dot');
+                current = (index + total) % total;
+                slides.eq(current).addClass('active-slide');
+                dots.eq(current).addClass('active-dot');
+            }
+
+            function startTimer() {
+                timer = setInterval(function () {
+                    showSlide(current + 1);
+                }, 4000);
+            }
+
+            function resetTimer() {
+                clearInterval(timer);
+                startTimer();
+            }
+
+            // Šípka doľava
+            $('#arrow-left').on('click', function () {
+                showSlide(current - 1);
+                resetTimer();
+            });
+
+            // Šípka doprava
+            $('#arrow-right').on('click', function () {
+                showSlide(current + 1);
+                resetTimer();
+            });
+
+            // Klik na bodku – skočí na danú snímku
+            $('.dot').on('click', function () {
+                showSlide($(this).data('index'));
+                resetTimer();
+            });
+
+            // Pauza slidera pri nabehnutí myšou
+            $('#slider').on('mouseenter', function () {
+                clearInterval(timer);
+            }).on('mouseleave', function () {
+                startTimer();
+            });
+
+            startTimer();
+
+        });
+    </script>
+
+</body>
+</html>

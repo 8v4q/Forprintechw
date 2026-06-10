@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nezáväzné nacenenie | Forprintech</title>
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="nez-nac.css">
+</head>
+<body>
+
+    <header>
+    <a href="../domov/3d.html">
+        <h1 class="logo">
+            <span class="cierna">For</span>
+            <span class="oranzova">Printech</span>
+        </h1>
+    </a>
+
+    <div class="hamburger">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+
+    <nav>
+        <ul class="navbar-links">
+            <li><a href="../domov/3d.html">Domov</a></li>
+            <li><a href="../portfolio/portfolio.html">Portfólio</a></li>
+            <li><a href="../o-nás/onas.html">O nás</a></li>
+            <li><a href="../kontakt/kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <a href="nez-nac.html">
+        <button class="kontakt-but">Nezáväzné nacenenie</button>
+    </a>
+</header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <h1>Nezáväzné nacenenie 3D tlače</h1>
+            <p>
+                Máte hotový 3D model alebo len predstavu? Vyplňte formulár, nahrajte podklady
+                a pripravíme vám cenovú ponuku podľa vašich požiadaviek.
+            </p>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="form-wrapper">
+            <h2 class="section-title">Formulár pre nacenenie</h2>
+            <p class="section-subtitle">
+                Čím viac informácií vyplníte, tým presnejšie vám vieme pripraviť nacenenie.
+            </p>
+
+            <form>
+                <div>
+                    <h3 class="group-title">1. Informácie o projekte</h3>
+                    <div class="form-grid">
+                        <div class="input-box">
+                            <label for="product-name">Názov produktu / projektu</label>
+                            <input type="text" id="product-name" name="product-name" placeholder="Napr. Držiak na telefón">
+                        </div>
+
+                        <div class="input-box">
+                            <label for="quantity">Počet kusov</label>
+                            <input type="number" id="quantity" name="quantity" min="1" placeholder="Napr. 5">
+                        </div>
+
+                        <div class="input-box">
+                            <label for="usage">Kde sa bude produkt využívať?</label>
+                            <select id="usage" name="usage">
+                                <option value="">Vyberte možnosť</option>
+                                <option value="interier">Interiér</option>
+                                <option value="exterier">Exteriér</option>
+                                <option value="mechanicke">Mechanické zaťaženie</option>
+                                <option value="dekoracia">Dekorácia / vizuálny model</option>
+                                <option value="prototyp">Prototyp</option>
+                                <option value="technicky">Technický diel</option>
+                                <option value="iny">Iné</option>
+                            </select>
+                        </div>
+
+                        <div class="input-box">
+                            <label for="deadline">Požadovaný termín dodania</label>
+                            <input type="date" id="deadline" name="deadline">
+                        </div>
+
+                        <div class="input-box full">
+                            <label for="description">Popis produktu / zadania</label>
+                            <textarea id="description" name="description" placeholder="Napíšte čo najviac detailov o vašom produkte, použití, rozmeroch, požiadavkách a predstave."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="group-title">2. Technické požiadavky</h3>
+                    <div class="form-grid">
+                        <div class="input-box">
+                            <label for="material">Preferovaný materiál</label>
+                            <select id="material" name="material">
+                                <option value="">Vyberte materiál</option>
+                                <option value="pla">PLA</option>
+                                <option value="petg">PETG</option>
+                                <option value="abs">ABS</option>
+                                <option value="asa">ASA</option>
+                                <option value="tpu">TPU</option>
+                                <option value="nylon">Nylon</option>
+                                <option value="neviem">Neviem, poraďte mi</option>
+                            </select>
+                        </div>
+
+                        <div class="input-box">
+                            <label for="color">Farba</label>
+                            <input type="text" id="color" name="color" placeholder="Napr. čierna, biela, oranžová">
+                        </div>
+
+                        <div class="input-box">
+                            <label for="dimensions">Približné rozmery</label>
+                            <input type="text" id="dimensions" name="dimensions" placeholder="Napr. 120 x 80 x 40 mm">
+                        </div>
+
+                        <div class="input-box">
+                            <label for="infill">Požadovaná výplň / pevnosť</label>
+                            <select id="infill" name="infill">
+                                <option value="">Vyberte možnosť</option>
+                                <option value="standard">Štandardná</option>
+                                <option value="vyssia">Vyššia pevnosť</option>
+                                <option value="maximalna">Maximálna pevnosť</option>
+                                <option value="lahka">Čo najľahšie</option>
+                                <option value="neviem">Neviem, poraďte mi</option>
+                            </select>
+                        </div>
+
+                        <div class="input-box full">
+                            <label>Povrchová úprava</label>
+                            <div class="checkbox-grid">
+                                <label class="option-card"><input type="checkbox" name="finish" value="bez_upravy"> Bez úpravy</label>
+                                <label class="option-card"><input type="checkbox" name="finish" value="brusenie"> Brúsenie</label>
+                                <label class="option-card"><input type="checkbox" name="finish" value="lakovanie"> Lakovanie</label>
+                                <label class="option-card"><input type="checkbox" name="finish" value="lepenie"> Zlepenie viacerých dielov</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="group-title">3. Súbory k projektu</h3>
+                    <div class="form-grid">
+                        <div class="input-box full">
+                            <label for="files">Nahrajte model alebo podklady</label>
+                            <div class="upload-box">
+                                <p class="upload-text">
+                                    Podporované formáty: STL, OBJ, STEP, STP, 3MF, ZIP
+                                </p>
+                                <input type="file" id="files" name="files" multiple accept=".stl,.obj,.step,.stp,.3mf,.zip,.rar,.pdf,.jpg,.jpeg,.png">
+                                <p class="file-note">Môžete nahrať aj výkres, obrázok alebo technické podklady.</p>
+                                <p class="file-name" id="file-name">Zatiaľ nebol vybraný žiadny súbor.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="group-title">4. Kontaktné údaje</h3>
+                    <div class="form-grid">
+                        <div class="input-box">
+                            <label for="name">Meno a priezvisko</label>
+                            <input type="text" id="name" name="name" placeholder="Vaše meno">
+                        </div>
+
+                        <div class="input-box">
+                            <label for="company">Firma (nepovinné)</label>
+                            <input type="text" id="company" name="company" placeholder="Názov firmy">
+                        </div>
+
+                        <div class="input-box">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="vas@email.sk">
+                        </div>
+
+                        <div class="input-box">
+                            <label for="phone">Telefón</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+421 ...">
+                        </div>
+
+                        <div class="input-box full">
+                            <label for="notes">Doplňujúce poznámky</label>
+                            <textarea id="notes" name="notes" placeholder="Sem môžete doplniť ďalšie požiadavky alebo poznámky."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="submit-wrap">
+                    <button type="submit" class="submit-btn">Odoslať žiadosť o nacenenie</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-nav">
+                <h3>Navigácia</h3>
+                <ul>
+                    <li><a href="../domov/3d.html">Domov</a></li>
+                    <li><a href="../o-nás/onas.html">O nás</a></li>
+                    <li><a href="../portfolio/portfolio.html">Portfólio</a></li>
+                    <li><a href="../kontakt/kontakt.html">Kontakt</a></li>
+                    <li><a href="../nez-nac/nez-nac.html">Nezáväzné nacenenie</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-cont">
+                <h3>Kontakt</h3>
+                <ul>
+                    <li>Merník 188 09423, Slovensko</li>
+                    <li>+421 950 745 505</li>
+                    <li>forprintech.info@gmail.com</li>
+                </ul>
+            </div>
+
+            <div class="footer-logo">
+                <a href="../domov/3d.html">
+                    <h1 class="logo-f">
+                        <span class="cierna">For</span>
+                        <span class="oranzova">Printech</span>
+                    </h1>
+                </a>
+            </div>
+        </div>
+        <p class="copyright">© 2026 Forprintech. Všetky práva vyhradené.</p>
+    </footer>
+
+    <script>
+        const fileInput = document.getElementById('files');
+        const fileName = document.getElementById('file-name');
+
+        fileInput.addEventListener('change', function () {
+            if (this.files.length === 0) {
+                fileName.textContent = 'Zatiaľ nebol vybraný žiadny súbor.';
+            } else if (this.files.length === 1) {
+                fileName.textContent = 'Vybraný súbor: ' + this.files[0].name;
+            } else {
+                let names = [];
+                for (let i = 0; i < this.files.length; i++) {
+                    names.push(this.files[i].name);
+                }
+                fileName.textContent = 'Vybrané súbory: ' + names.join(', ');
+            }
+        });
+
+        const hamburger = document.querySelector(".hamburger");
+        const navLinks = document.querySelector(".navbar-links");
+        const navItems = document.querySelectorAll(".navbar-links a");
+
+        hamburger.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+            hamburger.classList.toggle("toggle");
+        });
+
+        navItems.forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+                hamburger.classList.remove("toggle");
+            });
+        });
+    </script>
+
+</body>
+</html>

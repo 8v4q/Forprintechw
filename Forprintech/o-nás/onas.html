@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forprintech – O nás</title>
+    <link rel="stylesheet" href="reset.css">
+
+    <!-- jQuery – používa sa na hamburger menu -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="onas.css">
+</head>
+<body>
+
+    <!-- ========== HLAVIČKA ========== -->
+    <header>
+
+        <!-- Logo -->
+        <a href="../domov/3d.html">
+            <h1 class="logo">
+                <span class="cierna">For</span>
+                <span class="oranzova">Printech</span>
+            </h1>
+        </a>
+
+        <!-- Hamburger ikona – mobile -->
+        <div class="hamburger" id="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <!-- Hlavná navigácia -->
+        <nav>
+            <ul class="navbar-links">
+                <li><a href="../domov/3d.html">Domov</a></li>
+                <li><a href="../portfolio/portfolio.html">Portfólio</a></li>
+                <li><a href="../materialy/materialy.html">Materiály</a></li>
+                <li><a href="onas.html">O nás</a></li>
+                <li><a href="../kontakt/kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+
+    </header>
+    <!-- ========== /HLAVIČKA ========== -->
+
+
+    <main>
+
+        <!-- ========== SEKCIA O NÁS ========== -->
+        <h1 class="onas-h1">Niečo o nás</h1>
+
+        <div class="onas-container">
+
+            <!-- Kto sme -->
+            <div class="onas-box">
+                <h2 class="onas-h2">Kto vôbec sme?</h2>
+                <p class="onas-p">
+                    Sme mladá spoločnosť špecializujúca sa na 3D tlač a modelovanie.
+                    Naším cieľom je poskytovať kvalitné služby zákazníkom, ktorí
+                    hľadajú spoľahlivé riešenia pre svoje projekty.
+                </p>
+            </div>
+
+            <!-- Čo ponúkame -->
+            <div class="onas-box">
+                <h2 class="onas-h2">Čo ponúkame?</h2>
+                <p class="onas-p">
+                    Ponúkame služby v oblasti 3D tlače a 3D modelovania,
+                    zamerané na tvorbu modelov na mieru, prototypov
+                    a funkčných dielov.
+                </p>
+            </div>
+
+            <!-- Pre koho -->
+            <div class="onas-box">
+                <h2 class="onas-h2">Pre koho sú naše služby?</h2>
+                <p class="onas-p">
+                    Naše služby sú určené pre jednotlivcov, študentov,
+                    školy, dizajnérov aj firmy, ktoré potrebujú
+                    rýchle a efektívne riešenia.
+                </p>
+            </div>
+
+            <!-- Naše ciele -->
+            <div class="onas-box">
+                <h2 class="onas-h2">Naše ciele</h2>
+                <p class="onas-p">
+                    Naším cieľom je stať sa spoľahlivou spoločnosťou
+                    v oblasti 3D tlače a modelovania a poskytovať
+                    kvalitné služby zákazníkom.
+                </p>
+            </div>
+
+            <!-- Prečo my -->
+            <div class="onas-box">
+                <h2 class="onas-h2">Prečo si vybrať nás?</h2>
+                <p class="onas-p">
+                    Vybrať si nás znamená zvoliť si kvalitu,
+                    spoľahlivosť a profesionálny prístup.
+                </p>
+            </div>
+
+        </div>
+        <!-- ========== /SEKCIA O NÁS ========== -->
+
+    </main>
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="footer-content">
+
+                        <div class="footer-nav">
+                <h3>Navigácia</h3>
+                <ul>
+                    <li><a href="../domov/3d.html">Domov</a></li>
+                    <li><a href="onas.html">O nás</a></li>
+                    <li><a href="../portfolio/portfolio.html">Portfólio</a></li>
+                    <li><a href="../materialy/materialy.html">Materiály</a></li>
+                    <li><a href="../kontakt/kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-cont">
+                <h3>Kontakt</h3>
+                <ul>
+                    <li>Merník 188 09423, Slovensko</li>
+                    <li>+421 950 745 505</li>
+                    <li>forprintech.info@gmail.com</li>
+                </ul>
+            </div>
+
+            <div class="footer-logo">
+                <a href="../domov/3d.html">
+                    <h1 class="logo-f">
+                        <span class="cierna">For</span>
+                        <span class="oranzova">Printech</span>
+                    </h1>
+                </a>
+            </div>
+
+        </div>
+        <p class="copyright">© 2026 Forprintech. Všetky práva vyhradené.</p>
+    </footer>
+    <!-- ========== /FOOTER ========== -->
+
+
+    <script>
+        // ========== HAMBURGER MENU (jQuery) ==========
+        $(document).ready(function () {
+
+            $('#hamburger').on('click', function () {
+                $('.navbar-links').toggleClass('active');
+                $(this).toggleClass('toggle');
+            });
+
+            $('.navbar-links a').on('click', function () {
+                $('.navbar-links').removeClass('active');
+                $('#hamburger').removeClass('toggle');
+            });
+
+        });
+    </script>
+
+</body>
+</html>

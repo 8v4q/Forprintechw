@@ -1,0 +1,429 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap');
+@import url(reset.css);
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Text v navigácii */
+header li,
+header a,
+header button {
+    font-family: "Montserrat", sans-serif;
+    color: #fff;
+    font-weight: 500;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+header li {
+    margin: 2px;
+}
+
+/* Sticky čierna hlavička */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 3%;
+    background-color: #000;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    gap: 20px;
+}
+
+/* Logo */
+.logo {
+    font-size: 37px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.cierna {
+    color: #fff;
+    font-weight: 900;
+}
+
+.oranzova {
+    color: #EB513C;
+    font-weight: 900;
+}
+
+/* Nav doprava */
+nav {
+    margin-left: auto;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navbar-links li {
+    display: inline-block;
+    padding: 0 12px;
+}
+
+.navbar-links li a {
+    transition: color 0.3s ease;
+}
+
+.navbar-links li a:hover {
+    color: #EB513C;
+}
+
+/* Hamburger – skrytý na desktopu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1002;
+}
+
+/* Jedna čiara hamburgeru */
+.bar {
+    width: 28px;
+    height: 3px;
+    background-color: #EB513C;
+    border-radius: 3px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Animácia hamburgeru → X */
+.hamburger.toggle .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger.toggle .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.toggle .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* ========== ÚVOD ========== */
+
+/* Čierne pozadie úvodnej sekcie */
+.mat-uvod {
+    background: #000;
+    padding: 80px 5%;
+    text-align: center;
+}
+
+/* Hlavný nadpis stránky materiálov */
+.mat-h1 {
+    font-size: 52px;
+    font-weight: 900;
+    color: #EB513C;
+    margin-bottom: 18px;
+}
+
+/* Popis pod nadpisom */
+.mat-popis {
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+
+/* ========== SEKCIA KARTIČIEK ========== */
+
+.mat-sekcia {
+    padding: 70px 5%;
+    background: #f5f5f5;
+}
+
+/* 3-stĺpcová mriezka materiálov */
+.mat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Jedna karta materiálu */
+.mat-karta {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.09);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mat-karta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.13);
+}
+
+/* Farebná hlavička karty */
+.mat-hlavicka {
+    padding: 28px 28px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Zelená hlavička – PLA */
+.mat-pla {
+    background: #2e7d32;
+}
+
+/* Modrá hlavička – PETG */
+.mat-petg {
+    background: #1565c0;
+}
+
+/* Oranžová hlavička – ABS */
+.mat-abs {
+    background: #EB513C;
+}
+
+/* Názov materiálu v hlavičke */
+.mat-nazov {
+    font-size: 38px;
+    font-weight: 900;
+    color: #fff;
+    margin: 0;
+}
+
+/* Štítok (napr. "Najobľúbenejší") */
+.mat-stitok {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+/* Telo karty – text a zoznam */
+.mat-telo {
+    padding: 24px 28px 28px;
+}
+
+/* Krátky popis materiálu */
+.mat-popis-kratky {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+/* Zoznam vlastností materiálu */
+.mat-zoznam {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 18px;
+}
+
+.mat-zoznam li {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #333;
+}
+
+/* Riadok o použití materiálu */
+.mat-pouzitie {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.5;
+    border-top: 1px solid #eee;
+    padding-top: 14px;
+    margin: 0;
+}
+
+
+/* ========== REKLAMNÝ PÁS ========== */
+
+.reklama {
+    padding: 20px 7%;
+    background: linear-gradient(90deg, #EB513C, #ff7a18);
+    color: #fff;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 27px;
+    border-radius: 20px;
+    margin: 50px auto;
+    max-width: 1100px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    gap: 30px;
+}
+
+.reklama h2 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+/* Tmavé tlačidlo v CTA páse */
+.reklama-but3 {
+    padding: 16px 36px;
+    border-radius: 12px;
+    background: #000;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: "Montserrat", sans-serif;
+    border: 2px solid #000;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.reklama-but3:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-2px);
+}
+
+
+/* ========== FOOTER ========== */
+
+footer {
+    padding: 25px 0;
+    font-size: 14px;
+    background-color: #000;
+    color: #fff;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 100px;
+    padding-left: 60px;
+    padding-right: 60px;
+    margin-top: 30px;
+}
+
+footer h3 {
+    padding-bottom: 20px;
+    color: #EB513C;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0;
+}
+
+footer p {
+    font-size: 15px;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.footer-nav {
+    margin-left: 25px;
+}
+
+.footer-content li,
+.footer-content a {
+    font-family: "Montserrat", sans-serif;
+    color: #fff;
+    font-weight: 500;
+    font-size: 18px;
+    text-decoration: none;
+    line-height: 2;
+}
+
+.footer-content ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.logo-f {
+    font-size: 57px;
+    margin: 0;
+}
+
+.footer-logo {
+    text-align: center;
+    flex: 1;
+    margin-top: 20px;
+}
+
+
+/* ========== RESPONZÍVNY DIZAJN ========== */
+
+/* Tablet – 1 stĺpec kartičiek */
+@media (max-width: 900px) {
+
+    .mat-grid {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .reklama {
+        flex-direction: column;
+        text-align: center;
+        margin: 30px 4%;
+    }
+}
+
+/* Mobile – hamburger menu */
+@media (max-width: 768px) {
+
+    .hamburger {
+        display: flex;
+    }
+
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #111;
+        padding: 16px 0;
+        z-index: 999;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .navbar-links.active {
+        display: flex;
+    }
+
+    .navbar-links li {
+        display: block;
+        padding: 12px 24px;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .mat-h1 {
+        font-size: 36px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 30px;
+        padding: 0 24px;
+    }
+
+    .footer-nav {
+        margin-left: 0;
+    }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forprintech – Portfólio</title>
+    <link rel="stylesheet" href="reset.css">
+
+    <!-- jQuery – hamburger menu -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+    <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+
+    <!-- ========== HLAVIČKA ========== -->
+    <header>
+        <a href="../domov/3d.html">
+            <h1 class="logo">
+                <span class="cierna">For</span>
+                <span class="oranzova">Printech</span>
+            </h1>
+        </a>
+
+        <div class="hamburger" id="hamburger">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <nav>
+                        <ul class="navbar-links">
+                <li><a href="../domov/3d.html">Domov</a></li>
+                <li><a href="portfolio.html">Portfólio</a></li>
+                <li><a href="../materialy/materialy.html">Materiály</a></li>
+                <li><a href="../o-nás/onas.html">O nás</a></li>
+                <li><a href="../kontakt/kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- ========== /HLAVIČKA ========== -->
+
+
+    <main>
+
+        <!-- ========== GALÉRIA ========== -->
+        <!-- Jednoduché kartičky – obrázok + názov + popis pod ním -->
+        <section class="portfolio">
+            <h2 class="portfolio-h1">Naše portfólio</h2>
+            <p class="portfolio-popis">Ukážky toho, čo sme vytlačili. Každý kus je vyrobený na zakázku podľa požiadaviek zákazníka.</p>
+
+            <div class="portfolio-obr">
+
+                <!-- Každá .galeria-karta = obrázok + text -->
+                <div class="galeria-karta">
+                    <img src="obr/karabina.png" alt="Karabína z 3D tlače" title="Karabína z 3D tlače" loading="lazy" width="400" height="300">
+                </div>
+
+                <div class="galeria-karta">
+                    <img src="obr/dragon.png" alt="Drak z 3D tlače" title="Drak z 3D tlače" loading="lazy" width="400" height="300">
+                </div>
+
+                <div class="galeria-karta">
+                    <img src="obr/dragonegg.png" alt="Dračie vajce z 3D tlače" title="Dračie vajce z 3D tlače" loading="lazy" width="400" height="300">
+                </div>
+
+                <div class="galeria-karta">
+                    <img src="obr/kvetinac.png" alt="Kvetináč z 3D tlače" title="Kvetináč z 3D tlače" loading="lazy" width="400" height="300">
+                </div>
+
+            </div>
+        </section>
+        <!-- ========== /GALÉRIA ========== -->
+
+    </main>
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="footer-content">
+                        <div class="footer-nav">
+                <h3>Navigácia</h3>
+                <ul>
+                    <li><a href="../domov/3d.html">Domov</a></li>
+                    <li><a href="../o-nás/onas.html">O nás</a></li>
+                    <li><a href="portfolio.html">Portfólio</a></li>
+                    <li><a href="../materialy/materialy.html">Materiály</a></li>
+                    <li><a href="../kontakt/kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="footer-cont">
+                <h3>Kontakt</h3>
+                <ul>
+                    <li>Merník 188 09423, Slovensko</li>
+                    <li>+421 950 745 505</li>
+                    <li>forprintech.info@gmail.com</li>
+                </ul>
+            </div>
+            <div class="footer-logo">
+                <a href="../domov/3d.html">
+                    <h1 class="logo-f">
+                        <span class="cierna">For</span>
+                        <span class="oranzova">Printech</span>
+                    </h1>
+                </a>
+            </div>
+        </div>
+        <p class="copyright">© 2026 Forprintech. Všetky práva vyhradené.</p>
+    </footer>
+    <!-- ========== /FOOTER ========== -->
+
+
+
+    <!-- ========== LIGHTBOX ========== -->
+    <!-- Zobrazí sa po kliknutí na obrázok – zakryje celú obrazovku -->
+    <div id="lightbox" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.9); z-index:9999; cursor:pointer; align-items:center; justify-content:center;">
+        <img id="lightbox-img" src="" alt="" style="max-width:90vw; max-height:90vh; object-fit:contain; border-radius:8px;">
+    </div>
+
+    <script>
+        $(document).ready(function () {
+
+            // ========== HAMBURGER MENU ==========
+            $('#hamburger').on('click', function () {
+                $('.navbar-links').toggleClass('active');
+                $(this).toggleClass('toggle');
+            });
+            $('.navbar-links a').on('click', function () {
+                $('.navbar-links').removeClass('active');
+                $('#hamburger').removeClass('toggle');
+            });
+
+            // ========== LIGHTBOX ==========
+            // Klik na obrázok = zobraz ho na celú obrazovku
+            // Klik kamkoľvek = zatvor
+            $('.galeria-karta img').on('click', function () {
+                $('#lightbox-img').attr('src', $(this).attr('src')).attr('alt', $(this).attr('alt'));
+                $('#lightbox').css('display', 'flex');
+            });
+
+            $('#lightbox').on('click', function () {
+                $(this).hide();
+            });
+
+            // Zatvorenie cez Escape
+            $(document).on('keydown', function (e) {
+                if (e.key === 'Escape') $('#lightbox').hide();
+            });
+
+        });
+    </script>
+
+</body>
+</html>
